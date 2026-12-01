@@ -2,7 +2,7 @@ import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
   normalizeMessageContent,
-  fetchLatestWaWebVersion
+  fetchLatestBaileysVersion
 } from "@whiskeysockets/baileys";
 
 import pino from "pino";
@@ -32,17 +32,13 @@ async function startBot() {
     const { state, saveCreds } =
       await useMultiFileAuthState("auth_info");
 
-    const waWebVersion = await fetchLatestWaWebVersion();
-    if (!waWebVersion.isLatest) {
-      console.error("Error consultando WhatsApp Web:", waWebVersion.error);
-      throw new Error("No se pudo obtener la versión actual.");
-    }
-    console.log("Versión WhatsApp Web:", waWebVersion.version.join("."));
+    const waWebVersion = await fetchLatestBaileysVersion();
+    console.log("Versión de WhatsApp Web:", waWebVersion.version.join("."));
 
     const sock = makeWASocket({
       auth: state,
-      version: waWebVersion.version,
-      logger: pino({ level: "silent" }),
+    version: waWebVersion.version,
+logger: pino({ level: "silent" }),
       printQRInTerminal: false,
       browser: ["JUNIORSTIVEN BOT", "Chrome", "1.0.0"],
       syncFullHistory: false,
