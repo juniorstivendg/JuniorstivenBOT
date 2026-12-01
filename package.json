@@ -9,14 +9,25 @@
     "restart": "pkill -CONT -f '[n]ode src/index.js' 2>/dev/null || true; pkill -TERM -f '[n]ode src/index.js' 2>/dev/null || true; sleep 2; node src/index.js",
     "on": "npm start",
     "off": "pkill -CONT -f '[n]ode src/index.js' 2>/dev/null || true; pkill -TERM -f '[n]ode src/index.js' 2>/dev/null || true; echo 'JUNIORSTIVEN BOT APAGADO'",
-    "pause": "pkill -STOP -f '[n]ode src/index.js' && echo 'JUNIORSTIVEN BOT PAUSADO' || echo 'EL BOT NO ESTA ACTIVO'"
+    "pause": "pkill -STOP -f '[n]ode src/index.js' && echo 'JUNIORSTIVEN BOT PAUSADO' || echo 'EL BOT NO ESTA ACTIVO'",
+    "check": "node --check src/index.js && node --check src/commands.js && node --check src/sound-sticker.js"
   },
   "dependencies": {
     "@distube/ytdl-core": "^5.2.1",
-    "@whiskeysockets/baileys": "6.7.24",
+    "@whiskeysockets/baileys": "7.0.0-rc14",
     "dotenv": "^16.4.7",
-    "pino": "^9.6.0",
+    "pino": "^10.4.0",
     "qrcode-terminal": "^0.12.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true,
+    "@whiskeysockets/baileys@7.0.0-rc14": true,
+    "ffmpeg-static@5.3.0": true
   }
 }
