@@ -2,7 +2,7 @@ import makeWASocket, {
   useMultiFileAuthState,
   DisconnectReason,
   normalizeMessageContent,
-  fetchLatestBaileysVersion
+  fetchLatestWaWebVersion
 } from "@whiskeysockets/baileys";
 
 import pino from "pino";
@@ -32,7 +32,7 @@ async function startBot() {
     const { state, saveCreds } =
       await useMultiFileAuthState("auth_info");
 
-    const waWebVersion = await fetchLatestBaileysVersion();
+    const waWebVersion = await fetchLatestWaWebVersion();
     console.log("Versión de WhatsApp Web:", waWebVersion.version.join("."));
 
     const sock = makeWASocket({
