@@ -68,6 +68,9 @@ logger: pino({ level: "silent" }),
         starting = false;
 
         const status = lastDisconnect?.error?.output?.statusCode;
+    console.log("DETALLE 405:", lastDisconnect?.error?.message);
+    console.log("TRAZA:", lastDisconnect?.error?.stack);
+    console.log("DATOS:", JSON.stringify(lastDisconnect?.error?.data));
 
         console.log("CONEXIÓN CERRADA. Código:", status);
 
