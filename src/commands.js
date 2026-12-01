@@ -52,8 +52,7 @@ function getText(msg) {
 }
 
 function isAdmin(participant) {
-  return participant?.admin === "admin" ||
-    participant?.admin === "superadmin";
+ return participant?.admin === "admin" || participant?.admin === "superadmin";
 }
 
 async function groupInfo(sock, jid) {
